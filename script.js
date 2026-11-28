@@ -32,15 +32,14 @@ form?.addEventListener("submit", async (event) => {
   formStatus.textContent = "Yuborilmoqda...";
 
   try {
+    const body = new URLSearchParams(new FormData(form));
     await fetch(GOOGLE_SHEET_ENDPOINT, {
       method: "POST",
       mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      body
     });
 
-    form.reset();
-    formStatus.textContent = "Yuborish so‘rovi yuborildi. Javob uchun tez orada bog‘lanaman.";
+    formStatus.textContent = "So‘rov yuborildi. Jadvalga tushganini tekshiring; hozircha forma ma’lumotlari saqlanib turibdi.";
   } catch {
     formStatus.textContent = "Xabar yuborilmadi. Iltimos, Telegram orqali bog‘laning.";
   } finally {
