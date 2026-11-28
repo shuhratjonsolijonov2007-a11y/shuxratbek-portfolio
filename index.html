@@ -97,7 +97,8 @@
         <div class="about-copy">
           <p class="eyebrow dark">Men haqimda</p>
           <h2>Kontentni natijaga aylantiraman</h2>
-          <p>Men — Shuxratbek Solijonov. SMM va shaxsiy brend yo‘nalishlarida brend uchun strategiya, kontent rejasi, vizual yo‘nalish va auditoriya bilan ishonchli aloqa yarataman.</p>
+          <p>Men — Shuxratbek Solijonov. Farg‘ona viloyati, Oltiariq tumani tug‘ilganman. Farg‘ona davlat texnika universitetida Moliya yo‘nalishida tahsil olganman.</p>
+          <p>SMM va shaxsiy brend yo‘nalishida 1 yillik tajribaga egaman. Brend uchun strategiya, kontent rejasi, vizual yo‘nalish va auditoriya bilan ishonchli aloqa yarataman.</p>
           <p>Maqsadim — ko‘rinarli qamrovdan tashqariga chiqib, real ishonch va mijozga olib keluvchi tizimli ishtirokni shakllantirish.</p>
           <div class="skills">
             <span>SMM Strategiya</span><span>Kontent Plan</span><span>Shaxsiy Brend</span><span>Analytics</span>
@@ -120,15 +121,38 @@
     </section>
 
     <section class="contact" id="contact">
-      <div class="container contact-grid">
-        <div>
-          <p class="eyebrow">Hamkorlik</p>
-          <h2>Loyiha bormi?<br>Gaplashamiz.</h2>
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <p class="eyebrow">Hamkorlik</p>
+            <h2>Loyiha bormi?<br>Gaplashamiz.</h2>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:shuhratjon.solijonov.2007@gmail.com">Gmail <span>→</span></a>
+            <a href="tel:+998995118222">+998 99 511 82 22 <span>→</span></a>
+            <a href="https://t.me/Shuhratjon_solijonov" target="_blank" rel="noopener">Telegram <span>↗</span></a>
+            <a href="https://www.instagram.com/shuhratjon.solijon0v" target="_blank" rel="noopener">Instagram <span>↗</span></a>
+            <a href="https://t.me/Shuhratjon_Solijon0v" target="_blank" rel="noopener">Portfoliom <span>↗</span></a>
+          </div>
         </div>
-        <div class="contact-links">
-          <a href="mailto:your@email.com">your@email.com <span>→</span></a>
-          <a href="tel:+998000000000">+998 00 000 00 00 <span>→</span></a>
-          <a href="https://t.me/" target="_blank" rel="noopener">Telegram <span>↗</span></a>
+
+        <div class="contact-form-wrap">
+          <form id="contact-form" class="contact-form">
+            <div class="form-field">
+              <label for="name">Ism</label>
+              <input id="name" name="name" type="text" placeholder="Ismingiz" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-info">Telefon raqam yoki Telegram username</label>
+              <input id="contact-info" name="contact" type="text" placeholder="+998... yoki @username" required>
+            </div>
+            <div class="form-field full">
+              <label for="purpose">Maqsad</label>
+              <textarea id="purpose" name="purpose" rows="5" placeholder="Loyiha yoki savolingiz haqida yozing" required></textarea>
+            </div>
+            <button class="form-button" type="submit">Send <span>→</span></button>
+            <p id="form-status" class="form-status" role="status"></p>
+          </form>
         </div>
       </div>
     </section>
