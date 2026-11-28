@@ -39,11 +39,15 @@ a { color: inherit; text-decoration: none; }
   border-radius: 50%;
   box-shadow: 0 0 0 80px rgba(255,255,255,.025), 0 0 0 160px rgba(255,255,255,.018);
 }
-.nav { height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.12); }
+.nav { position: relative; z-index: 5; width: calc(100% - 20px); max-width: none; height: 96px; margin: 18px auto 0; padding: 0 30px; display: flex; align-items: center; justify-content: space-between; background: #55595a; }
 .brand { font-size: 22px; font-weight: 800; letter-spacing: -.5px; }
-.nav-links { display: flex; gap: 34px; align-items: center; }
-.nav-links a { font-size: 14px; color: rgba(255,255,255,.72); transition: .2s; }
-.nav-links a:hover, .nav-links a.active { color: white; }
+.nav-links { width: 100%; height: 100%; display: flex; align-items: center; gap: 0; }
+.nav-links > a { height: 100%; display: flex; align-items: center; padding: 0 40px; font-size: 15px; color: white; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; transition: .2s; }
+.nav-links > a:hover { color: #43c2e8; }
+.nav-links > a.active { color: #27b8e3; background: white; }
+.nav-socials { margin-left: auto; display: flex; align-items: center; gap: 28px; }
+.nav-socials a { min-width: 24px; text-align: center; color: white; font-size: 24px; font-weight: 800; line-height: 1; }
+.nav-socials a:hover { color: #43c2e8; }
 .menu-button { display: none; border: 0; background: none; padding: 8px; }
 .menu-button span { display: block; width: 24px; height: 2px; margin: 5px; background: white; }
 
@@ -101,6 +105,11 @@ a { color: inherit; text-decoration: none; }
 .text-link { display: inline-block; margin-top: 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; border-bottom: 1px solid var(--ink); }
 
 .about { background: white; }
+.about-page .about-hero { min-height: 114px; }
+.about-page .about-hero::after { display: none; }
+.about-page .about { padding-top: 80px; }
+.about-page .about-copy h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(42px, 6vw, 68px); line-height: 1; letter-spacing: -2px; font-weight: 500; }
+.about-role { margin: 14px 0 28px; color: #65705d; font-weight: 700; }
 .about-grid { display: grid; grid-template-columns: 380px 1fr; gap: 80px; align-items: center; }
 .about-portrait { height: 470px; background: #202a32; overflow: hidden; }
 .about-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
@@ -159,10 +168,14 @@ footer { background: #111827; color: rgba(255,255,255,.55); }
 @media (max-width: 680px) {
   .container { width: min(100% - 32px, 1120px); }
   .hero { min-height: 620px; }
-  .nav { height: 72px; }
+  .nav { width: calc(100% - 20px); height: 72px; margin-top: 10px; padding: 0 12px; }
   .menu-button { display: block; }
-  .nav-links { display: none; position: absolute; z-index: 20; top: 72px; left: 16px; right: 16px; padding: 16px; background: #202a32; border: 1px solid rgba(255,255,255,.12); flex-direction: column; align-items: flex-start; gap: 12px; }
+  .nav-links { display: none; position: absolute; z-index: 20; top: 72px; left: 0; right: 0; height: auto; padding: 10px; background: #202a32; border: 1px solid rgba(255,255,255,.12); flex-direction: column; align-items: stretch; gap: 4px; }
   .nav-links.open { display: flex; }
+  .nav-links > a { height: auto; min-height: 48px; padding: 0 14px; }
+  .nav-socials { margin: 8px 0 4px; padding: 10px 14px; gap: 24px; }
+  .about-page .about-hero { min-height: 82px; }
+  .about-page .about { padding-top: 56px; }
   .hero-content { min-height: 548px; grid-template-columns: 1fr; align-content: center; }
   .hero h1 { font-size: 58px; letter-spacing: -3px; }
   .intro { font-size: 16px; margin: 24px 0; }
