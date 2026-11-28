@@ -28,31 +28,45 @@ function isValidContact(value) {
     return true;
   }
 
-  if (/^@[A-Za-z0-9_]{5,32}$/.test(contact) || /^t\.me\/[A-Za-z0-9_]{5,32}\/?$/i.test(contact)) {
+  if (/^@[A-Za-z][A-Za-z0-9_]{4,31}$/.test(contact)) {
     return true;
-  }
-
-  if (!/^https:\/\//i.test(contact)) {
-    return false;
   }
 
   try {
     const url = new URL(contact);
-    return url.protocol === "https:" && url.hostname.includes(".");
+    const handle = url.pathname.replace(/^\/|\/$/g, "");
+    return url.protocol === "https:"
+      && ["t.me", "telegram.me"].includes(url.hostname.toLowerCase())
+      && /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(handle)
+      && !url.search
+      && !url.hash;
   } catch {
-    return false;
+    return /^t\.me\/[A-Za-z][A-Za-z0-9_]{4,31}\/?$/i.test(contact);
   }
 }
 
 contactInput?.addEventListener("input", () => {
+  contactInput.setCustomValidity(
+    contactInput.value && !isValidContact(contactInput.value)
+      ? "Faqat 9 ta raqam, +998XXXXXXXXX, @username yoki t.me/username formatini kiriting."
+      : ""
+  );
   formStatus.textContent = "";
+});
+
+contactInput?.addEventListener("invalid", () => {
+  if (contactInput.validity.customError) {
+    formStatus.textContent = contactInput.validationMessage;
+  }
 });
 
 form?.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   if (!isValidContact(contactInput.value)) {
-    formStatus.textContent = "Telefon yoki Telegram ma’lumotini to‘g‘ri kiriting: @username, t.me/username, https://havola, +998XXXXXXXXX yoki 9 ta raqam.";
+    contactInput.setCustomValidity("Faqat 9 ta raqam, +998XXXXXXXXX, @username yoki t.me/username formatini kiriting.");
+    contactInput.reportValidity();
+    formStatus.textContent = contactInput.validationMessage;
     contactInput.focus();
     return;
   }
@@ -68,15 +82,22 @@ form?.addEventListener("submit", async (event) => {
 
   try {
     const body = new URLSearchParams(new FormData(form));
-    await fetch(GOOGLE_SHEET_ENDPOINT, {
+    const response = await fetch(GOOGLE_SHEET_ENDPOINT, {
       method: "POST",
-      mode: "no-cors",
       body
     });
 
-    formStatus.textContent = "So‘rov yuborildi. Jadvalga tushganini tekshiring; hozircha forma ma’lumotlari saqlanib turibdi.";
-  } catch {
-    formStatus.textContent = "Xabar yuborilmadi. Iltimos, Telegram orqali bog‘laning.";
+    const result = await response.json();
+    if (!result.success) {
+      formStatus.textContent = result.message || "Aloqa ma’lumoti tasdiqlanmadi.";
+      return;
+    }
+
+    form.reset();
+    contactInput.setCustomValidity("");
+    formStatus.textContent = "Xabaringiz yuborildi.";
+  } catch (error) {
+    formStatus.textContent = "Xabarni tasdiqlab bo‘lmadi. Iltimos, qayta urinib ko‘ring yoki Telegram orqali bog‘laning.";
   } finally {
     button.disabled = false;
   }
