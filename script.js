@@ -22,9 +22,8 @@ const contactInput = document.getElementById("contact-info");
 
 function isValidContact(value) {
   const contact = value.trim();
-  const phone = contact.replace(/[\s()-]/g, "");
 
-  if (/^\d{9}$/.test(phone) || /^\+998\d{9}$/.test(phone)) {
+  if (/^(?:\+998\d{9}|\d{9})$/.test(contact)) {
     return true;
   }
 
@@ -46,11 +45,7 @@ function isValidContact(value) {
 }
 
 contactInput?.addEventListener("input", () => {
-  contactInput.setCustomValidity(
-    contactInput.value && !isValidContact(contactInput.value)
-      ? "Faqat 9 ta raqam, +998XXXXXXXXX, @username yoki t.me/username formatini kiriting."
-      : ""
-  );
+  contactInput.setCustomValidity("");
   formStatus.textContent = "";
 });
 
@@ -64,10 +59,17 @@ form?.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   if (!isValidContact(contactInput.value)) {
-    contactInput.setCustomValidity("Faqat 9 ta raqam, +998XXXXXXXXX, @username yoki t.me/username formatini kiriting.");
+    const message = "Faqat 9 ta raqam, +998XXXXXXXXX, @username yoki t.me/username formatini kiriting.";
+    contactInput.setCustomValidity(message);
     contactInput.reportValidity();
-    formStatus.textContent = contactInput.validationMessage;
+    formStatus.textContent = message;
     contactInput.focus();
+    return;
+  }
+
+  contactInput.setCustomValidity("");
+  if (!form.checkValidity()) {
+    form.reportValidity();
     return;
   }
 
@@ -96,7 +98,7 @@ form?.addEventListener("submit", async (event) => {
     form.reset();
     contactInput.setCustomValidity("");
     formStatus.textContent = "Xabaringiz yuborildi.";
-  } catch (error) {
+  } catch {
     formStatus.textContent = "Xabarni tasdiqlab bo‘lmadi. Iltimos, qayta urinib ko‘ring yoki Telegram orqali bog‘laning.";
   } finally {
     button.disabled = false;
