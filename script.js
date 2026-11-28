@@ -15,7 +15,7 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-const GOOGLE_SHEET_ENDPOINT = "";
+const GOOGLE_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbwCUTgcmkiUsHejZtaz9H5ZlFtwEaToV6KaK_I__ZYhOUj9JSWNhzyAcHPEGgqzIrEc/exec";
 const form = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 
@@ -32,15 +32,15 @@ form?.addEventListener("submit", async (event) => {
   formStatus.textContent = "Yuborilmoqda...";
 
   try {
-    const response = await fetch(GOOGLE_SHEET_ENDPOINT, {
+    await fetch(GOOGLE_SHEET_ENDPOINT, {
       method: "POST",
       mode: "no-cors",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(Object.fromEntries(new FormData(form)))
     });
 
     form.reset();
-    formStatus.textContent = "Xabaringiz yuborildi.";
+    formStatus.textContent = "Yuborish so‘rovi yuborildi. Javob uchun tez orada bog‘lanaman.";
   } catch {
     formStatus.textContent = "Xabar yuborilmadi. Iltimos, Telegram orqali bog‘laning.";
   } finally {
